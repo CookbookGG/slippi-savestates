@@ -12,6 +12,10 @@ pub fn file_name(spec: &Spec, slug: &str) -> String {
     format!("{}.gci", parts.join("-"))
 }
 
+pub fn slug_budget(spec: &Spec) -> usize {
+    TITLE_LIMIT.saturating_sub(compose_title(spec, "").len())
+}
+
 pub fn title(spec: &Spec, slug: &str) -> Result<String, String> {
     let title = compose_title(spec, slug);
     let supported = title.chars().all(tm_replay::valid_filename_char);

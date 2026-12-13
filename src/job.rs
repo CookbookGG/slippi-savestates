@@ -8,7 +8,6 @@ pub const MIN_LEAD_FRAMES: i32 = 120;
 
 pub struct Job {
     pub slug: String,
-    pub file_name: String,
     pub title: String,
     pub save_id: String,
     pub player: Character,
@@ -33,7 +32,6 @@ pub fn prepare(spec: &Spec, situation: &Situation, game: &Game) -> Result<Job, S
     validate_frames(game, &seats, situation, start_frame).map_err(|e| format!("{slug}: {e}"))?;
     Ok(Job {
         slug: slug.clone(),
-        file_name: naming::file_name(spec, slug),
         title: naming::title(spec, slug)?,
         save_id: save_id(situation, start_frame),
         player,
