@@ -10,7 +10,7 @@ pub struct Spec {
     pub replay_dir: Option<PathBuf>,
     pub situations: Vec<Situation>,
     #[serde(skip)]
-    base_dir: PathBuf,
+    pub base_dir: PathBuf,
 }
 
 #[derive(Deserialize)]
@@ -35,8 +35,12 @@ pub struct Situation {
 
 impl Spec {
     pub fn replay_path(&self, situation: &Situation) -> PathBuf {
+        self.replay_folder().join(&situation.replay)
+    }
+
+    pub fn replay_folder(&self) -> PathBuf {
         let replay_dir = self.replay_dir.as_deref().unwrap_or(Path::new(""));
-        self.base_dir.join(replay_dir).join(&situation.replay)
+        self.base_dir.join(replay_dir)
     }
 }
 
@@ -50,7 +54,7 @@ pub fn load(path: &Path) -> Result<Spec, String> {
     })
 }
 
-fn validate(spec: &Spec) -> Result<(), String> {
+pub fn validate(spec: &Spec) -> Result<(), String> {
     characters::parse(&spec.matchup.player)?;
     characters::parse(&spec.matchup.opponent)?;
     let slugs: Vec<&String> = spec.situations.iter().map(|situation| &situation.slug).collect();

@@ -1,6 +1,9 @@
 pub mod bytes;
 pub mod characters;
+pub mod cli;
 pub mod clock;
+pub mod errors;
+pub mod files;
 pub mod gci;
 pub mod hash;
 pub mod inputs;

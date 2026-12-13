@@ -3,7 +3,7 @@ use crate::utils::{slp, stage};
 use slp_parser::Game;
 use std::path::Path;
 
-pub fn print(path: &Path, game: &Game, job: &Job, start: usize) {
+pub fn print(path: &Path, game: &Game, job: &Job, start: usize, warnings: &[String]) {
     let lead = job.interaction_frame - slp::replay_frame(start);
     println!(
         "{}: title '{}', human port {}, stage {:?}, starts at replay frame {}, interaction {}, lead {:.2}s, items on screen {}, {}",
@@ -17,4 +17,5 @@ pub fn print(path: &Path, game: &Game, job: &Job, start: usize) {
         game.items_on_frame(start).len(),
         stage::describe_unreproduced(game, start),
     );
+    warnings.iter().for_each(|warning| println!("  warning: {warning}"));
 }
