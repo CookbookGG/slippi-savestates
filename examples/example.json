@@ -1,0 +1,19 @@
+{
+  "matchup": { "player": "fox", "opponent": "marth" },
+  "tags": ["marth", "edge-guard"],
+  "situations": [
+    {
+      "slug": "ledge-drop-bair",
+      "replay": "Game_20240101T120000.slp",
+      "preferred_start_frame": 7676,
+      "interaction_frame": 7815,
+      "end_frame": 8025
+    },
+    {
+      "slug": "ledge-shine",
+      "replay": "Game_20240101T121500.slp",
+      "interaction_frame": 3200,
+      "end_frame": 3400
+    }
+  ]
+}
